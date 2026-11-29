@@ -622,6 +622,25 @@ table.cmp{border-collapse:collapse;width:100%;font-size:21px;line-height:1.4}
 .cmp.obj td:nth-child(4){color:var(--ink)}
 .tail{font-size:25px;margin:4px 0 0}
 .tail b{color:var(--red)}
+/* ── 추종 고도화 (11-29): 그림 레이아웃 fig, 「내년에」 고칠 것 ── */
+.figlay{gap:40px}
+.fl-l{flex:1.72;min-width:0;display:flex;flex-direction:column;gap:12px}
+.fl-r{flex:1;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:16px}
+.fl-r .pts{flex:none;max-width:none;width:100%}
+.tfig{margin:0;display:flex;flex-direction:column;gap:6px}
+.tfig figcaption,.tvid figcaption{font-size:15px;line-height:1.4;color:var(--ink3)}
+.tvid{margin:0;display:flex;flex-direction:column;gap:8px}
+.tvid video,.tvid img{display:block;max-width:calc(100% - 10px);max-height:var(--vh,430px);width:auto;height:auto;
+  filter:drop-shadow(0 0 1px var(--ink)) drop-shadow(9px 9px 0 var(--red))}
+.fl-r .tvid video,.fl-r .tvid img{max-height:240px}
+.fl-src{margin-top:auto;font-size:14px;color:var(--ink3)}
+.nextfix{margin-top:30px;border-top:3px solid var(--ink);padding-top:14px}
+.nextfix h2{margin:0 0 12px;font:800 24px Paperlogy,sans-serif;color:var(--ink)}
+.nextfix ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.nextfix li{display:flex;flex-direction:column;gap:6px;border-top:2px dotted var(--ink3);padding-top:10px}
+.nextfix b{font-size:22px;color:var(--ink)}
+.nextfix span{font-size:18px;line-height:1.45;color:var(--ink2)}
+.nextfix small{display:block;margin-top:12px;font-size:14px;color:var(--ink3)}
 
 /* ── 단계(Flow) ── */
 .steps{flex:1;list-style:none;margin:0;padding:0;max-width:620px;align-self:flex-start}
@@ -898,10 +917,11 @@ body.chrome #chrome,#chrome:focus-within{opacity:1;pointer-events:auto}
   </aside>
 </div>
 
+<script src="../media/track/figs.js?v=a95e4d9a42"></script>
 <script type="module">
 /* 데이터와 에셋 경로는 /maknae/story-data.json · media.json 공개본을 쓴다 */
 const loadJSON = async p => { const r = await fetch(p); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
-const [STORY, ASSETS] = await Promise.all([loadJSON('../story-data.json?v=0666ae03f2'), loadJSON('../media.json?v=6e2ae7ce2e')]);
+const [STORY, ASSETS] = await Promise.all([loadJSON('../story-data.json?v=91c19c54bf'), loadJSON('../media.json?v=9a43c81963')]);
 const SEED_WON = STORY.seedAmount, SEED = STORY.seedDate;
 const AX0 = STORY.chartFrom, AX1 = STORY.chartTo;
 const MONEY = STORY.balanceRange;
@@ -1949,6 +1969,15 @@ const LAY = {
     ? `<div class="beat-side">${ptsHTML(s.pts)}${gridHTML({items:[[...s.inset,'dark']]})}</div>`
     : ptsHTML(s.pts)}</div>`,
 
+  fig: s => {
+    const item = it => it.fig
+      ? `<figure class="tfig">${(window.TRACK_FIGS||{})[it.fig]||`<div class="media empty"><div class="box">그림 ${it.fig} 없음 — track_fig.py --theme club</div></div>`}${it.cap?`<figcaption>${it.cap}</figcaption>`:''}</figure>`
+      : it.vid ? `<figure class="tvid" ${it.vh?`style="--vh:${it.vh}px"`:''}>${vidHTML(it.vid)}${it.cap?`<figcaption>${it.cap}</figcaption>`:''}</figure>`
+      : it.pts ? ptsHTML(it.pts)
+      : it.src ? `<p class="fl-src">${it.src}</p>` : '';
+    return `${head(s)}<div class="row figlay"><div class="fl-l">${s.L.map(item).join('')}</div><div class="fl-r">${s.R.map(item).join('')}</div></div>`;
+  },
+
   principle: s => {
     const [file, label, alt] = s.diagram;
     return `${head(s)}<div class="row principle ${s.wide?'wide':''}">
@@ -2229,7 +2258,7 @@ const LAY = {
       </aside>`:''}
     </div>`},
 
-  next: s => `${head(s)}${tableHTML(s,'obj')}<p class="tail">${s.tail}</p>`,
+  next: s => `${head(s)}${tableHTML(s,'obj')}${s.fix?`<div class="nextfix"><h2>${s.fix.h}</h2><ol>${s.fix.items.map(([b,t])=>`<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol>${s.fix.src?`<small>${s.fix.src}</small>`:''}</div>`:''}<p class="tail">${s.tail}</p>`,
   live: s => `${head(s)}<div class="live-wrap">
     <figure class="mc dark live-screen"><div class="mf">${STATIC
       ? `<img src="${u(s.img)}" alt="Gazebo 집의 막내 로봇과 ROS 2 경로·센서 화면">`

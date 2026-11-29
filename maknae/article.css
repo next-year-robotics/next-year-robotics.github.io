@@ -238,6 +238,20 @@ code.hot{background:#FBE5DF;color:#B8301C}
 .nextyear img{width:72px;height:72px;object-fit:contain;filter:grayscale(1);opacity:.85}
 .nextyear tbody th{font:600 15px/1.5 var(--sans);white-space:normal}
 .nextyear .cost{font:500 13.5px/1.5 var(--sans);color:var(--ink2)}
+.next-fix{margin:34px 0 36px;padding:18px 20px 16px;background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);border-radius:2px}
+.next-fix h4{margin:0 0 12px;font:700 15px/1.4 var(--sans);color:var(--red);letter-spacing:.02em}
+.next-fix ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.next-fix li{font:400 14px/1.6 var(--sans);color:var(--ink2)}
+.next-fix b{display:block;margin-bottom:4px;font:700 15px/1.4 var(--sans);color:var(--ink)}
+.next-fix .fix-src{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule);font:400 12.5px/1.5 var(--sans);color:var(--mute)}
+.track-svg{margin:24px 0 30px}
+.track-svg .svg-box{background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:12px 14px}
+.track-svg svg{display:block;width:100%;height:auto}
+.track-pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.track-pair .svg-box{display:flex;align-items:center}
+@media (max-width:760px){
+  .next-fix ul,.track-pair{grid-template-columns:1fr}
+}
 
 /* 끝 */
 .end{margin-top:96px;padding:80px 0 72px;border-top:1px solid var(--rule)}
