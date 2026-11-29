@@ -1,6 +1,7 @@
-@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-6SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-8ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url(fonts/Paperlogy-4Regular.woff2) format("woff2"),url(fonts/Paperlogy-4Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url(fonts/Paperlogy-6SemiBold.woff2) format("woff2"),url(fonts/Paperlogy-6SemiBold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperlogy";src:url(fonts/Paperlogy-8ExtraBold.woff2) format("woff2"),url(fonts/Paperlogy-8ExtraBold.ttf) format("truetype");font-weight:700 800;font-style:normal;font-display:swap}
 :root{
   --bg:#FCFAF6;--sheet:#FFFFFF;--ink:#1F1C19;--ink2:#4F4941;--mute:#857D71;--rule:#E6DFD2;--soft:#F1ECE2;
   --red:#D93A24;--blue:#1F5BD6;
